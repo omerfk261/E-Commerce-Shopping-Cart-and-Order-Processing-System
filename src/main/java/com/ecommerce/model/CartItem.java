@@ -1,0 +1,40 @@
+package com.ecommerce.model;
+
+/**
+ * Represents a line item in a shopping cart pairing a product with a positive quantity.
+ */
+public class CartItem {
+
+    private final Product product;
+    private int quantity;
+
+    public CartItem(Product product, int quantity) {
+        if (product == null) {
+            throw new IllegalArgumentException("Product must not be null.");
+        }
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be greater than zero.");
+        }
+        this.product = product;
+        this.quantity = quantity;
+    }
+
+    public Product getProduct() {
+        return product;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int newQuantity) {
+        if (newQuantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be greater than zero.");
+        }
+        this.quantity = newQuantity;
+    }
+
+    public double getLineTotal() {
+        return product.getPrice() * quantity;
+    }
+}
